@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thornwall Rebellion — turn-based tactics</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #10131e;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, sans-serif;
+  }
+  #wrap {
+    width: min(1280px, 100vw);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+  }
+  p.hint {
+    color: #8fa2bd;
+    text-align: center;
+    font-size: 14px;
+    margin: 10px 0 14px;
+  }
+  body.shot { align-items: flex-start; }
+  body.shot #wrap { width: 1280px; }
+  body.shot p.hint { display: none; }
+  body.shot canvas { border-radius: 0; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="800"></canvas>
+  <p class="hint">Click a blue rebel to move and strike &middot; E ends the turn &middot; Tab cycles rebels &middot; Esc cancels</p>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get('shot')) {
+    document.body.classList.add('shot');
+  }
+</script>
+<script src="src/main.js"></script>
+</body>
+</html>
